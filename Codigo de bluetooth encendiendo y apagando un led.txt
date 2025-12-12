@@ -1,0 +1,26 @@
+#include<SoftwareSerial.h>                            
+
+SoftwareSerial myBT(10,11);                           
+int ledPrueba = 2;                                    
+char dato = 0;                                        
+
+void setup(){
+  Serial.begin(9600);                                 
+  Serial.println("Monitor serial preparado.");        
+  myBT.begin(9600);                                   
+  pinMode(ledPrueba,OUTPUT);                          
+}
+void loop(){
+  if(myBT.available()){                               
+    dato = myBT.read();                               
+    delay(30);                                        
+    Serial.println(dato);                                          
+        
+    if(dato =='a'){                                   
+      digitalWrite(ledPrueba,HIGH);                      
+    }
+    if(dato =='b'){
+      digitalWrite(ledPrueba,LOW);
+    }
+  }
+}
